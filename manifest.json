@@ -1,0 +1,38 @@
+{
+    "manifest_version": 3,
+    "name": "Notificador de Cambios en Páginas",
+    "version": "1.0",
+    "description": "Notifica cuando hay cambios en la bandeja de entrada o en la lista de actividades.",
+    "permissions": [
+        "notifications",
+        "scripting",
+        "tabs"
+    ],
+    "host_permissions": [
+        "https://correo.ks2.tech/*",
+        "http://172.16.230.42/front/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://correo.ks2.tech/*",
+                "http://172.16.230.42/front/*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "action": {
+        "default_title": "Notificador de Cambios"
+    },
+    "icons": {
+        "16": "icon.png",
+        "32": "icon.png",
+        "48": "icon.png",
+        "128": "icon.png"
+    }
+}
